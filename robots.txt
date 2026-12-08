@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://guiadecafeteras.pages.dev/sitemap.xml

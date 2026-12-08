@@ -1,0 +1,37 @@
+:root{--cafe:#3b2418;--crema:#f6efe6;--acento:#c26a2e;--texto:#221a15;--gris:#6b5f57;--borde:#e4d8ca}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;line-height:1.6;font-size:17px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+a{color:var(--acento)}
+.aviso-top{background:var(--cafe);color:#f3e7da;font-size:13px;text-align:center;padding:6px 12px}
+.aviso-top a{color:#ffd9b8}
+.site-header{border-bottom:1px solid var(--borde);background:#fff}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--cafe);text-decoration:none;font-size:19px}
+nav a{margin-left:16px;color:var(--texto);text-decoration:none;font-weight:500}
+main{padding:24px 18px 48px}
+h1{font-size:30px;line-height:1.2;color:var(--cafe);margin:16px 0 12px}
+h2{font-size:23px;color:var(--cafe);margin-top:36px}
+h3{font-size:19px;margin:0 0 6px}
+.hero{background:var(--crema);border-radius:14px;padding:26px 22px;margin-top:8px}
+.hero p{font-size:18px}
+.btn{display:inline-block;background:var(--acento);color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600;margin:6px 6px 0 0}
+.btn-sec{background:var(--cafe)}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{border:1px solid var(--borde);border-radius:12px;padding:16px}
+.card p{margin:0 0 10px;color:var(--gris)}
+.tag{font-size:13px;background:var(--crema);color:var(--cafe);padding:3px 8px;border-radius:6px}
+.honesto{border-left:4px solid var(--acento);padding-left:14px}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+th,td{border:1px solid var(--borde);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--crema)}
+.tabla-scroll{overflow-x:auto}
+.enlaces{display:flex;flex-direction:column;gap:10px;max-width:360px}
+.enlaces .btn{text-align:center}
+.site-footer{background:var(--crema);font-size:14px;color:var(--gris);padding:22px 0}
+.cookie-banner{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:14px;z-index:10;max-width:640px;margin:0 auto}
+.cookie-banner p{margin:0 0 10px}
+.cookie-banner button{font:inherit;border:0;border-radius:8px;padding:9px 16px;margin-right:8px;cursor:pointer;background:var(--crema);color:var(--cafe)}
+.cookie-banner button[data-consent="si"]{background:var(--cafe);color:#fff}
+@media (max-width:520px){h1{font-size:26px}nav a{margin-left:0;margin-right:14px}}
