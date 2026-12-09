@@ -1,5 +1,6 @@
 import os, datetime
-BASE="https://guiadecafeteras.pages.dev"
+BASE="https://ulisesbunisses03-dotcom.github.io"
+OLD_BASES=["https://guiadecafeteras.pages.dev","https://guia-de-cafeteras.netlify.app"]
 TODAY=datetime.date.today().isoformat()
 AVISO="Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables."
 def page(path,title,desc,body,canon=None):
@@ -42,7 +43,7 @@ def page(path,title,desc,body,canon=None):
 </body>
 </html>"""
     os.makedirs(os.path.dirname(path) or ".",exist_ok=True)
-    open(path,"w").write(html)
+    open(path,"w",encoding="utf-8").write(html)
 
 page("index.html","Guía de Cafeteras: qué cafetera comprar en 2027",
 "Comparativas y guías de compra de cafeteras superautomáticas, espresso y de cápsulas, con datos claros y pros y contras honestos.",
@@ -136,6 +137,12 @@ page("enlaces/index.html","Enlaces | Guía de Cafeteras","Todo lo de Guía de Ca
 page("404.html","Página no encontrada | Guía de Cafeteras","Página no encontrada.",
 """<h1>Esta página no existe</h1><p><a href="/">Vuelve al inicio</a> o mira <a href="/guias/">todas las guías</a>.</p>""",canon=BASE+"/")
 
-urls=["","guias/","como-trabajamos/","aviso-afiliados/","aviso-legal/","privacidad/","cookies/","enlaces/","guias/mejores-cafeteras-espresso-regalar-reyes/"]
-open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{BASE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)+"</urlset>\n")
+# Guías: cada carpeta guias/<slug>/index.html escrita a mano o por las tareas
+guias=sorted(d for d in os.listdir("guias") if os.path.isfile(os.path.join("guias",d,"index.html")))
+for d in guias:
+    p=os.path.join("guias",d,"index.html"); t=open(p,encoding="utf-8").read(); n=t
+    for ob in OLD_BASES: n=n.replace(ob,BASE)
+    if n!=t: open(p,"w",encoding="utf-8").write(n)
+urls=["","guias/","como-trabajamos/","aviso-afiliados/","aviso-legal/","privacidad/","cookies/","enlaces/"]+[f"guias/{d}/" for d in guias]
+open("sitemap.xml","w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{BASE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)+"</urlset>\n")
 open("robots.txt","w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
