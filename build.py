@@ -3,6 +3,22 @@ BASE="https://ulisesbunisses03-dotcom.github.io"
 OLD_BASES=["https://guiadecafeteras.pages.dev","https://guia-de-cafeteras.netlify.app"]
 TODAY=datetime.date.today().isoformat()
 AVISO="Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables."
+import re
+# Guías: cada carpeta guias/<slug>/index.html (las escriben las tareas). La portada y /guias/ se rellenan solas.
+os.makedirs("guias",exist_ok=True)
+guias=[d for d in os.listdir("guias") if os.path.isfile(os.path.join("guias",d,"index.html"))]
+info=[]
+for d in guias:
+    p=os.path.join("guias",d,"index.html"); t=open(p,encoding="utf-8").read(); n=t
+    for ob in OLD_BASES: n=n.replace(ob,BASE)
+    if n!=t: open(p,"w",encoding="utf-8").write(n)
+    h1=re.search(r"<h1[^>]*>(.*?)</h1>",n,re.S); ds=re.search(r'<meta name="description" content="([^"]*)"',n)
+    fe=re.search(r'<meta name="fecha-publicacion" content="([^"]*)"',n)
+    info.append((fe.group(1) if fe else "0000-00-00",d,re.sub("<[^>]+>","",h1.group(1)).strip() if h1 else d,ds.group(1) if ds else ""))
+info.sort(reverse=True)
+CARDS="".join(f'<article class="card"><h3><a href="/guias/{d}/">{h}</a></h3><p>{ds}</p><span class="tag">{"Nuevo" if i==0 else "Guía"}</span></article>\n' for i,(_,d,h,ds) in enumerate(info[:6]))
+LISTA="".join(f'<li><a href="/guias/{d}/">{h}</a></li>\n' for _,d,h,ds in info)
+
 def page(path,title,desc,body,canon=None):
     canon = canon or BASE+"/"+(path.replace("index.html","") if path!="index.html" else "")
     html=f"""<!DOCTYPE html>
@@ -47,7 +63,7 @@ def page(path,title,desc,body,canon=None):
 
 page("index.html","Guía de Cafeteras: qué cafetera comprar en 2027",
 "Comparativas y guías de compra de cafeteras superautomáticas, espresso y de cápsulas, con datos claros y pros y contras honestos.",
-"""<section class="hero">
+f"""<section class="hero">
 <h1>Encuentra la cafetera que de verdad te conviene</h1>
 <p>Comparamos cafeteras superautomáticas, espresso y de cápsulas con datos del fabricante, opiniones de compradores resumidas con honestidad y cuentas claras de lo que cuesta cada taza.</p>
 <a class="btn" href="/guias/">Ver las guías</a>
@@ -55,8 +71,7 @@ page("index.html","Guía de Cafeteras: qué cafetera comprar en 2027",
 <section>
 <h2>Empieza por aquí</h2>
 <div class="cards">
-<article class="card"><h3><a href="/guias/mejores-cafeteras-espresso-regalar-reyes/">Cafeteras espresso para regalar en Reyes</a></h3><p>Dedica EC685 o Smeg ECF02, y los 3 accesorios que conviene añadir. Comparativa honesta.</p><span class="tag">Nuevo</span></article>
-<article class="card"><h3>¿Cápsulas o superautomática?</h3><p>Lo que pagas al año por tu café con cada sistema, y cuándo se paga sola una superautomática.</p><span class="tag">Próximamente</span></article>
+{CARDS}<article class="card"><h3>¿Cápsulas o superautomática?</h3><p>Lo que pagas al año por tu café con cada sistema, y cuándo se paga sola una superautomática.</p><span class="tag">Próximamente</span></article>
 <article class="card"><h3>Superautomáticas por menos de 300 €</h3><p>Las opciones de entrada con mejor relación calidad-precio, y para quién es cada una.</p><span class="tag">Próximamente</span></article>
 <article class="card"><h3>Qué cafetera según cuántos sois en casa</h3><p>Una, dos o cuatro personas: capacidad, limpieza y gasto en café.</p><span class="tag">Próximamente</span></article>
 </div>
@@ -68,11 +83,10 @@ page("index.html","Guía de Cafeteras: qué cafetera comprar en 2027",
 
 page("guias/index.html","Guías y comparativas de cafeteras | Guía de Cafeteras",
 "Todas nuestras comparativas y guías de compra de cafeteras, molinillos y accesorios de café.",
-"""<h1>Guías y comparativas</h1>
+f"""<h1>Guías y comparativas</h1>
 <p>Comparativas honestas para elegir bien. Publicamos guías nuevas cada semana.</p>
 <ul class="lista-guias" id="lista-guias">
-<li><a href="/guias/mejores-cafeteras-espresso-regalar-reyes/">Mejores cafeteras espresso para regalar en Reyes (y 3 accesorios)</a></li>
-</ul>""")
+{LISTA}</ul>""")
 
 page("como-trabajamos/index.html","Cómo trabajamos | Guía de Cafeteras",
 "Nuestro método para comparar cafeteras: datos oficiales, opiniones resumidas con honestidad y sin pruebas inventadas.",
@@ -137,12 +151,6 @@ page("enlaces/index.html","Enlaces | Guía de Cafeteras","Todo lo de Guía de Ca
 page("404.html","Página no encontrada | Guía de Cafeteras","Página no encontrada.",
 """<h1>Esta página no existe</h1><p><a href="/">Vuelve al inicio</a> o mira <a href="/guias/">todas las guías</a>.</p>""",canon=BASE+"/")
 
-# Guías: cada carpeta guias/<slug>/index.html escrita a mano o por las tareas
-guias=sorted(d for d in os.listdir("guias") if os.path.isfile(os.path.join("guias",d,"index.html")))
-for d in guias:
-    p=os.path.join("guias",d,"index.html"); t=open(p,encoding="utf-8").read(); n=t
-    for ob in OLD_BASES: n=n.replace(ob,BASE)
-    if n!=t: open(p,"w",encoding="utf-8").write(n)
-urls=["","guias/","como-trabajamos/","aviso-afiliados/","aviso-legal/","privacidad/","cookies/","enlaces/"]+[f"guias/{d}/" for d in guias]
+urls=["","guias/","como-trabajamos/","aviso-afiliados/","aviso-legal/","privacidad/","cookies/","enlaces/"]+[f"guias/{d}/" for _,d,h,ds in info]
 open("sitemap.xml","w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{BASE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)+"</urlset>\n")
 open("robots.txt","w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
